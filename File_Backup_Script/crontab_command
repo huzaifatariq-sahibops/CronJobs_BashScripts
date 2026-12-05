@@ -1,1 +1,1 @@
-* * * * * /home/skull-_-beardx29/GitHub_Repos/CronJobs_BashScripts/file_backup.sh >> /home/skull-_-beardx29/GitHub_Repos/CronJobs_BashScripts/file_backup.log
+* * * * * /home/YOUR_USERNAME/GitHub_Repos/CronJobs_BashScripts/File_Backup_Script/file_backup.sh >> /home/YOUR_USERNAME/GitHub_Repos/CronJobs_BashScripts/File_Backup_Script/file_backup.log
