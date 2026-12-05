@@ -1,18 +1,29 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-# === CONFIGURATION ===
-SOURCE_DIR="/home/skull-_-beardx29/GitHub_Repos/CronJobs_BashScripts/Source_file.txt"      # Directory you want to back up
-BACKUP_DIR="/home/skull-_-beardx29/GitHub_Repos/CronJobs_BashScripts/Data_Backup_Dir"                   # Where to store the backups
-TIMESTAMP=$(date +%F-%H-%M)                # e.g., 2025-01-01-14-30
-BACKUP_NAME="data-backup-$TIMESTAMP.tar.gz"  # Backup filename
+set -euo pipefail
 
-# === CREATE BACKUP ===
-touch "$SOURCE_DIR"
-echo "Text I want to Backup in the file." > "$SOURCE_DIR"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+SOURCE_FILE="$SCRIPT_DIR/Source_file.txt"
+BACKUP_DIR="$SCRIPT_DIR/Data_Backup_Dir"
+TIMESTAMP="$(date +%F-%H-%M-%S)"
+BACKUP_NAME="data-backup-$TIMESTAMP.tar.gz"
+BACKUP_PATH="$BACKUP_DIR/$BACKUP_NAME"
+
+if [[ ! -f "$SOURCE_FILE" ]]; then
+  echo "Error: source file not found: $SOURCE_FILE" >&2
+  exit 1
+fi
+
 mkdir -p "$BACKUP_DIR"
-tar -czf "$BACKUP_DIR/$BACKUP_NAME" "$SOURCE_DIR"
 
-# === CLEANUP OLD BACKUPS (older than 7 days) ===
-find "$BACKUP_DIR" -type f -name "*.tar.gz" -mtime +7 -delete
+tar -czf "$BACKUP_PATH" \
+  -C "$SCRIPT_DIR" \
+  "$(basename -- "$SOURCE_FILE")"
 
-echo "Backup completed: $BACKUP_DIR/$BACKUP_NAME"
+find "$BACKUP_DIR" \
+  -type f \
+  -name 'data-backup-*.tar.gz' \
+  -mtime +7 \
+  -delete
+
+echo "Backup completed: $BACKUP_PATH"
